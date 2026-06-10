@@ -14,14 +14,18 @@ let package = Package(
     products: [
         .library(name: "MailpitKit", targets: ["MailpitKit"]),
     ],
+    
+    dependencies: [
+        .package(url: "https://github.com/apple/swift-openapi-generator", from: "1.12.2"),
+        .package(url: "https://github.com/apple/swift-openapi-runtime", from: "1.12.0"),
+        .package(url: "https://github.com/swift-server/swift-openapi-async-http-client", from: "1.5.0"),
+        .package(url: "https://github.com/apple/swift-openapi-urlsession", from: "1.3.0"),
+    ],
     targets: [
-        .target(
-            name: "MailpitKit"
-        ),
-        .testTarget(
-            name: "MailpitKitTests",
-            dependencies: ["MailpitKit"]
-        ),
+        .target(name: "MailpitKit",
+                dependencies: [.product(name: "OpenAPIRuntime", package: "swift-openapi-runtime")],
+                plugins: [.plugin(name: "OpenAPIGenerator", package: "swift-openapi-generator")]
+               ),
     ],
     swiftLanguageModes: [.v6]
 )
