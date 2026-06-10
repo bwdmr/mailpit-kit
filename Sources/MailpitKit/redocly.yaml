@@ -1,0 +1,8 @@
+# redocly.yaml — place in the repo root next to openapi.yaml
+# Mailpit is a local development/testing tool; localhost is its real,
+# intended server, not a placeholder. Downgrade that rule accordingly.
+extends:
+  - recommended
+rules:
+  no-server-example.com: off
+
