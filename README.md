@@ -1,5 +1,4 @@
-
-## Readme
+## README
 
 #### Regenerate Openapi Specification
 _run the command to lint the modified openapi.json_
@@ -14,6 +13,7 @@ nerdctl run --rm \
 ```
 
 
+
 #### Regenerate Project Files
 _using the build time generation based output results in the generated files to be present **only** in the build folder_
 _run the command to generate files using the openapi generator plugin_
@@ -23,6 +23,7 @@ swift package plugin \
   --allow-writing-to-package-directory \
   generate-code-from-openapi
 ```
+
 
 
 #### Reset Generation

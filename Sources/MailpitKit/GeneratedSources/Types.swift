@@ -1955,16 +1955,16 @@ package enum Components {
         package struct BinaryResponse: Sendable, Hashable {
             /// - Remark: Generated from `#/components/responses/BinaryResponse/content`.
             @frozen package enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/components/responses/BinaryResponse/content/application\/octet-stream`.
-                case binary(OpenAPIRuntime.HTTPBody)
-                /// The associated value of the enum case if `self` is `.binary`.
+                /// - Remark: Generated from `#/components/responses/BinaryResponse/content/*\/*`.
+                case any(OpenAPIRuntime.HTTPBody)
+                /// The associated value of the enum case if `self` is `.any`.
                 ///
-                /// - Throws: An error if `self` is not `.binary`.
-                /// - SeeAlso: `.binary`.
-                package var binary: OpenAPIRuntime.HTTPBody {
+                /// - Throws: An error if `self` is not `.any`.
+                /// - SeeAlso: `.any`.
+                package var any: OpenAPIRuntime.HTTPBody {
                     get throws {
                         switch self {
-                        case let .binary(body):
+                        case let .any(body):
                             return body
                         }
                     }
@@ -2011,16 +2011,16 @@ package enum Components {
         package struct ErrorResponse: Sendable, Hashable {
             /// - Remark: Generated from `#/components/responses/ErrorResponse/content`.
             @frozen package enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/components/responses/ErrorResponse/content/application\/json`.
-                case json(Swift.String)
-                /// The associated value of the enum case if `self` is `.json`.
+                /// - Remark: Generated from `#/components/responses/ErrorResponse/content/text\/plain`.
+                case plainText(OpenAPIRuntime.HTTPBody)
+                /// The associated value of the enum case if `self` is `.plainText`.
                 ///
-                /// - Throws: An error if `self` is not `.json`.
-                /// - SeeAlso: `.json`.
-                package var json: Swift.String {
+                /// - Throws: An error if `self` is not `.plainText`.
+                /// - SeeAlso: `.plainText`.
+                package var plainText: OpenAPIRuntime.HTTPBody {
                     get throws {
                         switch self {
-                        case let .json(body):
+                        case let .plainText(body):
                             return body
                         }
                     }
@@ -2067,33 +2067,16 @@ package enum Components {
         package struct JSONErrorResponse: Sendable, Hashable {
             /// - Remark: Generated from `#/components/responses/JSONErrorResponse/content`.
             @frozen package enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/components/responses/JSONErrorResponse/content/json`.
-                package struct JsonPayload: Codable, Hashable, Sendable {
-                    /// Error message
-                    ///
-                    /// - Remark: Generated from `#/components/responses/JSONErrorResponse/content/json/Error`.
-                    package var error: Swift.String?
-                    /// Creates a new `JsonPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - error: Error message
-                    package init(error: Swift.String? = nil) {
-                        self.error = error
-                    }
-                    package enum CodingKeys: String, CodingKey {
-                        case error = "Error"
-                    }
-                }
-                /// - Remark: Generated from `#/components/responses/JSONErrorResponse/content/application\/json`.
-                case json(Components.Responses.JSONErrorResponse.Body.JsonPayload)
-                /// The associated value of the enum case if `self` is `.json`.
+                /// - Remark: Generated from `#/components/responses/JSONErrorResponse/content/text\/plain`.
+                case plainText(OpenAPIRuntime.HTTPBody)
+                /// The associated value of the enum case if `self` is `.plainText`.
                 ///
-                /// - Throws: An error if `self` is not `.json`.
-                /// - SeeAlso: `.json`.
-                package var json: Components.Responses.JSONErrorResponse.Body.JsonPayload {
+                /// - Throws: An error if `self` is not `.plainText`.
+                /// - SeeAlso: `.plainText`.
+                package var plainText: OpenAPIRuntime.HTTPBody {
                     get throws {
                         switch self {
-                        case let .json(body):
+                        case let .plainText(body):
                             return body
                         }
                     }
@@ -2140,16 +2123,16 @@ package enum Components {
         package struct NotFoundResponse: Sendable, Hashable {
             /// - Remark: Generated from `#/components/responses/NotFoundResponse/content`.
             @frozen package enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/components/responses/NotFoundResponse/content/application\/json`.
-                case json(Swift.String)
-                /// The associated value of the enum case if `self` is `.json`.
+                /// - Remark: Generated from `#/components/responses/NotFoundResponse/content/text\/plain`.
+                case plainText(OpenAPIRuntime.HTTPBody)
+                /// The associated value of the enum case if `self` is `.plainText`.
                 ///
-                /// - Throws: An error if `self` is not `.json`.
-                /// - SeeAlso: `.json`.
-                package var json: Swift.String {
+                /// - Throws: An error if `self` is not `.plainText`.
+                /// - SeeAlso: `.plainText`.
+                package var plainText: OpenAPIRuntime.HTTPBody {
                     get throws {
                         switch self {
-                        case let .json(body):
+                        case let .plainText(body):
                             return body
                         }
                     }
@@ -2514,11 +2497,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -2529,11 +2515,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -2638,11 +2627,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -2653,11 +2645,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -2746,11 +2741,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -2761,11 +2759,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -2927,11 +2928,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -2942,11 +2946,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -3108,11 +3115,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -3123,11 +3133,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -3289,11 +3302,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -3304,11 +3320,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -3488,11 +3507,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -3503,11 +3525,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -3649,15 +3674,15 @@ package enum Operations {
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
-            case binary
-            case json
+            case any
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
-                case "application/octet-stream":
-                    self = .binary
-                case "application/json":
-                    self = .json
+                case "*/*":
+                    self = .any
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -3666,16 +3691,16 @@ package enum Operations {
                 switch self {
                 case let .other(string):
                     return string
-                case .binary:
-                    return "application/octet-stream"
-                case .json:
-                    return "application/json"
+                case .any:
+                    return "*/*"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .binary,
-                    .json
+                    .any,
+                    .plainText
                 ]
             }
         }
@@ -3795,15 +3820,15 @@ package enum Operations {
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
-            case binary
-            case json
+            case any
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
-                case "application/octet-stream":
-                    self = .binary
-                case "application/json":
-                    self = .json
+                case "*/*":
+                    self = .any
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -3812,16 +3837,16 @@ package enum Operations {
                 switch self {
                 case let .other(string):
                     return string
-                case .binary:
-                    return "application/octet-stream"
-                case .json:
-                    return "application/json"
+                case .any:
+                    return "*/*"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .binary,
-                    .json
+                    .any,
+                    .plainText
                 ]
             }
         }
@@ -3955,14 +3980,11 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case plainText
-            case json
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "text/plain":
                     self = .plainText
-                case "application/json":
-                    self = .json
                 default:
                     self = .other(rawValue)
                 }
@@ -3973,14 +3995,11 @@ package enum Operations {
                     return string
                 case .plainText:
                     return "text/plain"
-                case .json:
-                    return "application/json"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .plainText,
-                    .json
+                    .plainText
                 ]
             }
         }
@@ -4140,14 +4159,11 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case plainText
-            case json
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "text/plain":
                     self = .plainText
-                case "application/json":
-                    self = .json
                 default:
                     self = .other(rawValue)
                 }
@@ -4158,14 +4174,11 @@ package enum Operations {
                     return string
                 case .plainText:
                     return "text/plain"
-                case .json:
-                    return "application/json"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .plainText,
-                    .json
+                    .plainText
                 ]
             }
         }
@@ -4327,11 +4340,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -4342,11 +4358,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -4464,11 +4483,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -4479,11 +4501,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -4637,14 +4662,11 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case plainText
-            case json
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "text/plain":
                     self = .plainText
-                case "application/json":
-                    self = .json
                 default:
                     self = .other(rawValue)
                 }
@@ -4655,14 +4677,11 @@ package enum Operations {
                     return string
                 case .plainText:
                     return "text/plain"
-                case .json:
-                    return "application/json"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .plainText,
-                    .json
+                    .plainText
                 ]
             }
         }
@@ -4779,14 +4798,11 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case plainText
-            case json
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "text/plain":
                     self = .plainText
-                case "application/json":
-                    self = .json
                 default:
                     self = .other(rawValue)
                 }
@@ -4797,14 +4813,11 @@ package enum Operations {
                     return string
                 case .plainText:
                     return "text/plain"
-                case .json:
-                    return "application/json"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .plainText,
-                    .json
+                    .plainText
                 ]
             }
         }
@@ -4936,11 +4949,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -4951,11 +4967,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -5073,14 +5092,11 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case plainText
-            case json
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "text/plain":
                     self = .plainText
-                case "application/json":
-                    self = .json
                 default:
                     self = .other(rawValue)
                 }
@@ -5091,14 +5107,11 @@ package enum Operations {
                     return string
                 case .plainText:
                     return "text/plain"
-                case .json:
-                    return "application/json"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .plainText,
-                    .json
+                    .plainText
                 ]
             }
         }
@@ -5487,11 +5500,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -5502,11 +5518,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -5595,11 +5614,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -5610,11 +5632,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -5741,14 +5766,11 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case plainText
-            case json
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "text/plain":
                     self = .plainText
-                case "application/json":
-                    self = .json
                 default:
                     self = .other(rawValue)
                 }
@@ -5759,14 +5781,11 @@ package enum Operations {
                     return string
                 case .plainText:
                     return "text/plain"
-                case .json:
-                    return "application/json"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .plainText,
-                    .json
+                    .plainText
                 ]
             }
         }
@@ -5901,14 +5920,11 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case plainText
-            case json
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "text/plain":
                     self = .plainText
-                case "application/json":
-                    self = .json
                 default:
                     self = .other(rawValue)
                 }
@@ -5919,14 +5935,11 @@ package enum Operations {
                     return string
                 case .plainText:
                     return "text/plain"
-                case .json:
-                    return "application/json"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .plainText,
-                    .json
+                    .plainText
                 ]
             }
         }
@@ -6035,14 +6048,11 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case plainText
-            case json
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "text/plain":
                     self = .plainText
-                case "application/json":
-                    self = .json
                 default:
                     self = .other(rawValue)
                 }
@@ -6053,14 +6063,11 @@ package enum Operations {
                     return string
                 case .plainText:
                     return "text/plain"
-                case .json:
-                    return "application/json"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .plainText,
-                    .json
+                    .plainText
                 ]
             }
         }
@@ -6150,11 +6157,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -6165,11 +6175,14 @@ package enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .plainText
                 ]
             }
         }
@@ -6327,14 +6340,14 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case html
-            case json
+            case plainText
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "text/html":
                     self = .html
-                case "application/json":
-                    self = .json
+                case "text/plain":
+                    self = .plainText
                 default:
                     self = .other(rawValue)
                 }
@@ -6345,14 +6358,14 @@ package enum Operations {
                     return string
                 case .html:
                     return "text/html"
-                case .json:
-                    return "application/json"
+                case .plainText:
+                    return "text/plain"
                 }
             }
             package static var allCases: [Self] {
                 [
                     .html,
-                    .json
+                    .plainText
                 ]
             }
         }
@@ -6486,14 +6499,11 @@ package enum Operations {
         }
         @frozen package enum AcceptableContentType: AcceptableProtocol {
             case plainText
-            case json
             case other(Swift.String)
             package init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "text/plain":
                     self = .plainText
-                case "application/json":
-                    self = .json
                 default:
                     self = .other(rawValue)
                 }
@@ -6504,14 +6514,11 @@ package enum Operations {
                     return string
                 case .plainText:
                     return "text/plain"
-                case .json:
-                    return "application/json"
                 }
             }
             package static var allCases: [Self] {
                 [
-                    .plainText,
-                    .json
+                    .plainText
                 ]
             }
         }
