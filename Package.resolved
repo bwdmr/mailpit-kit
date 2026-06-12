@@ -1,5 +1,5 @@
 {
-  "originHash" : "28c64b0e4fb5acaa1deda00e629e4b0cec90c85b464f1156e786ca27e6ca7af8",
+  "originHash" : "a4205b4c63e492172db80896ed243a631e71267967eb06bb7b39d0bba6801e9b",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -240,8 +240,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-system.git",
       "state" : {
-        "revision" : "669763cfd5806a67e21972d7e5e2d6b80b1ea985",
-        "version" : "1.6.5"
+        "revision" : "e402d5fa38d1524896e7d913ce1320384e0bedf7",
+        "version" : "1.7.0"
       }
     },
     {
