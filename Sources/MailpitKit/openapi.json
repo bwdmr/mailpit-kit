@@ -1893,7 +1893,7 @@
       "BinaryResponse": {
         "description": "Binary data response which inherits the attachment's content type.",
         "content": {
-          "application/octet-stream": {
+          "*/*": {
             "schema": {
               "type": "string",
               "format": "binary"
@@ -1914,7 +1914,7 @@
       "ErrorResponse": {
         "description": "Server error will return with a 400 status code\nwith the error message in the body",
         "content": {
-          "application/json": {
+          "text/plain": {
             "schema": {
               "type": "string"
             }
@@ -1934,16 +1934,9 @@
       "JSONErrorResponse": {
         "description": "JSON error response",
         "content": {
-          "application/json": {
+          "text/plain": {
             "schema": {
-              "type": "object",
-              "properties": {
-                "Error": {
-                  "description": "Error message",
-                  "type": "string",
-                  "example": "invalid format"
-                }
-              }
+              "type": "string"
             }
           }
         }
@@ -1961,7 +1954,7 @@
       "NotFoundResponse": {
         "description": "Not found error will return a 404 status code",
         "content": {
-          "application/json": {
+          "text/plain": {
             "schema": {
               "type": "string"
             }
