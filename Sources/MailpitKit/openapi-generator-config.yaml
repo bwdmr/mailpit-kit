@@ -1,0 +1,22 @@
+# openapi-generator-config.yaml
+# Place next to openapi.yaml in Sources/MailpitKit/
+generate:
+  - types
+  - client
+accessModifier: package   # keep generated API internal; expose the hand-written wrapper
+namingStrategy: idiomatic # cleans up operationIds like "SetReadStatusParams" -> setReadStatus
+# Optional: restrict generation to the Minimal v1 (testing-focused) scope.
+# Uncomment to generate only what that scope needs:
+# filter:
+#   operations:
+#     - GetMessagesParams
+#     - SearchParams
+#     - GetMessageParams
+#     - DownloadRawParams
+#     - GetMessageHTMLParams
+#     - GetMessageTextParams
+#     - GetAllTags
+#     - SetTagsParams
+#     - DeleteMessagesParams
+#     - DeleteSearchParams
+#     - SetReadStatusParams
